@@ -54,61 +54,65 @@ function sprite(width,scale,paint){
 }
 const blossom=sprite(256,60,()=>paintFlower(0,0,1,0))
 function flower(x,y,r,a){c.save();c.translate(x,y);c.rotate(a);let b=r*128/60;c.drawImage(blossom,-b,-b,2*b,2*b);c.restore()}
-const dust=make(950,n=>[8*S(n*37),11*C(n*21),.45+.72*S(n*9)**2])
-const rows=[[0,'愿与愁'],[5,'林俊杰'],[9,'词 · 小寒'],...timed,...[75,81,204,210,216,222,228].map((x,i)=>[x,i%2?'林俊杰':'愿与愁'])].sort((a,b)=>a[0]-b[0])
-// Each glyph has one fixed coordinate on a single moving ribbon.
-const tau=2*pi, pitch=72, count=31, tape=[]
-for(let n=-5;n<rows.length+6;n++){
- let line=k=>Array.from(rows[(k+rows.length*2)%rows.length][1])
- let words=line(n),start=-Math.floor(words.length/2)
- for(let j=0;j<words.length;j++)tape.push([n,j+start,words[j],true])
- let gap=count-Math.floor(line(n-1).length/2)-start-words.length
- let tail=Array.from('　'+line(n-1).join('')+'　'+line(n-2).join('')+'　'+line(n-3).join('')+'　')
- for(let j=0;j<gap;j++)tape.push([n,start+words.length+j,j===gap-1?'　':tail[j%tail.length],false])
+const tau=2*pi
+const cues=[[4.8,'愿与愁'],[9,'林俊杰'],...timed,[204,'']]
+const silk=make(1650,i=>[R()*tau,R(),R(),i%2?1:-1])
+function cosmos(pair,end,meet,intro){
+ const cy=351-28*intro-38*end
+ function path(q,j,r){
+ let x=r*C(q),y=r*.72*S(q)
+ let theta=j*(.63-.44*pair)+.12*S(t*.13)
+ return [x*C(theta)-y*S(theta),cy+x*S(theta)+y*C(theta)]}
+ c.save();c.globalCompositeOperation='lighter'
+ for(let j of [-1,1]){
+ let col=j===1?'#ffc794':'#7abfff'
+ c.strokeStyle=col;c.lineWidth=.65
+ for(let n=0;n<3;n++){
+ c.globalAlpha=(.4-n*.13)*(1-end)*(1-neck*.88)
+ c.beginPath();for(let i=0;i<=144;i++)c.lineTo(...path(i*tau/144,j,179+n*6));c.stroke()}
+ let a=t*.28+j*pi/2
+ for(let i=0;i<95;i++){
+ let [x,y]=path(a-i*.009,j,179)
+ let f=pair*(1-meet)+meet
+ x=x*(1-f)+j*(16-10*meet+2*S(t))*f
+ y=y*(1-f)+(cy-85*(1-meet)+i*.18)*f
+ c.globalAlpha=(1-i/95)**2
+ if(i){c.globalAlpha*=1-f;dot(x,y,1.25,col)}
+ else{glow(x,y,62,col+'88');glow(x,y,20,col);flower(x,y,7,.15*t);dot(x,y,2.6,'white')}
+ }}
+ for(let [q,r,b,j] of silk){
+ if(b>quality)continue
+ let angle=q+t*(.07+.018*r)*j
+ let [x,y]=path(angle,j,183+(r-.5)**3*338+5*S(q*7+t))
+ if(neck>0){let h=((q/tau+t*.103)%1-.5)*360;x+=((h*h*.003+3)*j*(.42+.58*r)-x)*neck;y+=(cy+h-y)*neck}
+ c.globalAlpha=(1-end)*(.10+.6*b*b)*(.64+.36*S(4*t+q*50))*(Math.abs(y-cy)<50?.36:1)
+ c.fillStyle=j===1?'#ffcf96':'#9ed5ff';c.fillRect(x,y,.45+b,.45+b)}
+ c.restore()
 }
-const glyphs=new Map()
-function glyph(ch,light){
- const key=ch+(light?'1':'0')
- if(!glyphs.has(key))glyphs.set(key,sprite(96,1,()=>{
- c.font=(light?'600 ':'')+'56px "PingFang SC","Microsoft YaHei",sans-serif'
- c.shadowBlur=light?18:12;c.shadowColor=light?'#ffb679':'#d8daff'
- c.fillStyle=light?'#ffe7ca':'#f7fffc';c.fillText(ch,0,0)
- }))
- return glyphs.get(key)
-}
-const queue=[...new Set(tape.map(v=>v[2]))].filter(v=>v!=='　')
-function warm(){for(let n=0;n<4&&queue.length;n++){const ch=queue.pop();glyph(ch,false);glyph(ch,true)}if(queue.length)requestAnimationFrame(warm)}
-function position(t){
- let i=rows.length-1;while(i>0&&rows[i][0]>t)i--;let f=cl((t-rows[i][0])/((rows[i+1]?.[0]??232)-rows[i][0]))
- return [i,i+f-.24*S(tau*f)/tau,f]
-}
-function point(v){
- let q=tau*v,z=C(q),r=(97-28*v)*(1-neck)+(28+144*(v/3)**2)*neck,x=r*S(q)
- return [x,373-pitch*v-.22*x+.24*(r*z-97+69*neck),z,r]
-}
-function tree(clock,p){
- let [active,pos,phase]=position(clock),rise=cl((clock-3)/7)
- function fade(v){return cl((3.12-v)*2.3)*cl((v+2.85)*3)*cl((rise*6.5-2.85-v)*2.5)}
- c.fillStyle='#c6baff';for(let n=0;n<950;n++){
- if((n*347%950)>950*quality)continue
- let v=((n/950+pos/6)%1)*6-2.85,[x,y,z]=point(v)
- c.globalAlpha=p*fade(v)*(.23+.17*z)*(.55+.45*S(13*n+clock*2))
- let [dx,dy,r]=dust[n];c.fillRect(x+dx-r,y+dy-r,r*1.78,r*1.78)
- }
- let visible=[]
- for(let [n,j,ch,main] of tape){
- let v=pos-n+j/count
- if(ch==="　"||v>3.12||v< -2.85||ch==='　')continue
- let [x,y,z,r]=point(v),[xx,yy]=point(v+.0001)
- visible.push({x,y,z,r,ch,v,lit:main&&n===active,tilt:Math.atan2((yy-y)*Math.sign(z),(xx-x)*Math.sign(z))})
- }
- visible.sort((a,b)=>a.z-b.z)
- for(let {x,y,z,r,ch,v,lit,tilt} of visible){
- let front=z>0,light=front&&lit,sz=Math.min(r*.192,23)*(light?1.07:1)
- c.save();c.translate(x,y);c.rotate(tilt)
- c.scale(.32+.68*Math.abs(z),1)
- c.globalAlpha=p*fade(v)*(front?.32+.68*Math.sqrt(z):.09+.12*Math.abs(z))
- let b=sz*48/56;c.drawImage(glyph(ch,light),-b,-b,b*2,b*2);c.restore()}
+function verse(){
+ let i=cues.filter(x=>t>=x[0]).length-1;if(i<0||!cues[i][1])return
+ let [at,txt]=cues[i],duration=cues[i+1][0]-at,age=t-at
+ if(at===68.32)duration=6.5
+ if(age>duration)return
+ let lines=txt.split(' ');if(lines.length>2)lines=[lines[0],lines.slice(1).join(' ')]
+ let center=351-38*up(203,210),accent=at===149.49||at===194.96
+ c.save();glow(0,center,154,'#050b1ae6')
+ lines.forEach((line,l)=>{
+ let size=Math.min(accent?36:lines.length===1?29:25,301/line.length)
+ let enter=smooth(age/.65),exit=smooth((age-duration+.67)/.67)
+ c.font=size+'px "Songti SC","Noto Serif CJK SC",serif'
+ let step=size*1.13
+ for(let n=0;n<line.length;n++){
+ let u=n/Math.max(1,line.length-1),v=(n-(line.length-1)/2)*step
+ let f=smooth((age-.18*u-.1*l)/.46),d=smooth((age-duration+.57-.16*u)/.41)
+ let x=v+(l?-1:1)*(1-f)*48+(u-.5)*d*98
+ let y=center+(l-(lines.length-1)/2)*46+(1-f)*(46+v*.21)-d*(42+v*.24)+2*S(t+u)
+ c.globalAlpha=f*(1-d);c.fillStyle=accent?'#ffdeb0':l?'#c7e3ff':'#fff6e7'
+ c.shadowColor=accent?'#ffad6b':'#84beff';c.shadowBlur=9*k
+ c.fillText(line[n],x,y);c.shadowBlur=0
+ if(d>0)for(let m=0;m<9;m++){c.globalAlpha=4*d*(1-d)*.65;c.fillRect(x+S(n*8+m)*d*24,y-C(n+m)*d*36,1.3,1.3)}
+ }})
+ c.restore()
 }
 let valid=false,pending=false,load=0,quality=1
 function schedule(){if(!pending){pending=true;requestAnimationFrame(draw)}}
@@ -121,7 +125,7 @@ function label(str,y,size,alpha,col='#fff4df'){
  c.globalAlpha=cl(alpha);c.fillStyle=col;c.font=size+'px "Songti SC", "Noto Serif CJK SC",serif';c.fillText(str,0,y,375)
 }
 function scene(){
- const intro=1-up(1,5),end=up(196,207),love=up(146.25,149.49),snowstorm=span(101,107,111,115)
+ const intro=1-up(2,4.8),end=up(203,210),love=up(146.25,149.49),snowstorm=span(101,107,111,115)
  const rains=[61.53,134.88,168.31,188.22],rain=Math.max(...rains.map(a=>span(a-3,a+3,a+8,a+13)))
  neck=span(82,87,96,103)
  const warm=cl(.24*rain+.64*love+.25*end)
@@ -142,36 +146,13 @@ function scene(){
  let [x,y,r,b]=snow[i];c.globalAlpha=(rain*.4+snowstorm*.84)*b
  c.fillRect(1.95*x+100,(y+t*(100+110*b))%920-140,.7+r*snowstorm,1+rain*13*r+snowstorm*1.6)}
  c.restore()}
- let show=up(3,6)*(1-up(195,205))
- tree(t,show)
  const pair=span(46.14,47.8,48.2,49.54)+span(119.56,121,121.4,122.85)+up(146.25,156.11)
- const meet=up(191.68,199),orbitY=318*intro+94*(1-intro)+end*220
- let xmag=126*(1-pair)+18*pair-12*meet,a=t*.31+.4
- function orbit(q,j){
- let x=xmag*C(q),y=orbitY+(.28*xmag*S(q)-x*.23)*j
- return [x,y]}
- for(let j of [-1,1]){
- let color=j<0?'#89d5ff':'#ffc489'
- c.strokeStyle=color;c.lineWidth=.8;c.globalAlpha=.29*(1-end);c.beginPath()
- for(let i=0;i<=140;i++)c.lineTo(...orbit(i*tau/140,j))
- c.stroke()
- for(let i=72;i>=0;i--){
- let q=(j<0?0:pi)+a+(t<80?5*pi-15.28:t<130?12*pi-37.94:15*pi-48.76)*pair-(t-156)*.31*up(155,157)-i*.013
- let [x,y]=orbit(q,j)
- c.globalAlpha=.76*(1-i/72)**2
- if(i)dot(x,y,.9,color)
- else{c.globalAlpha=1;glow(x,y,40,color+'aa');dot(x,y,3.2,color);flower(x,y,6,.1*t)}
- }}
- if(neck>0)for(let j=0;j<110;j++){c.globalAlpha=neck*.7;let f=(j*.618+t*.42)%1;dot(S(j*6.7)*(2+58*f*f),369+195*f,.8,'#ffcd91')}
+ cosmos(pair,end,up(191.68,199),intro)
+ verse()
  if(rain>0)for(let i=0;i<9;i++){
  let f=(t*.72+i*.63)%1;c.strokeStyle='#c0dfff';c.globalAlpha=rain*(1-f)*.56;c.beginPath();c.ellipse(160*S(i*22),580+i*14,44*f,7*f,0,0,tau);c.stroke()}
- label('愿 与 愁',184,37,intro);label('林 俊 杰',228,14,intro*.8,'#d4e2ff')
- label('D U S T   &   A S H E S',466,12,intro*.88)
- const row=timed.filter(([at])=>at<=t).pop()
- if(row&&t<204){
- let alpha=cl((t-row[0])*4)*(1-span(73,75,85,86.26))*(1-up(201,204))
- label(row[1],657,18,alpha)
- }
+ label('愿 与 愁',308,37,intro);label('林 俊 杰',356,14,intro*.8,'#d4e2ff')
+ label('D U S T   &   A S H E S',602,12,1-end,'#aabdd7')
  label('愿 与 愁',420,30,end)
  label('林 俊 杰   ·   词  小 寒',460,13,end*.8,'#d2defa')
  label('爱过就不朽',543,17,end)
@@ -196,3 +177,4 @@ if(begun&&!song.paused&&!song.ended)schedule()}
 draw(performance.now())
 })()
 </script></html>
+
