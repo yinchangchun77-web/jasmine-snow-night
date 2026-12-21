@@ -1,11 +1,11 @@
-<!doctype html><html lang="zh"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>愿与愁 · 星夜</title>
+<!doctype html><html lang="zh"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>愿与愁 · 同一片宇宙</title>
 <style>
 body{margin:0;background:#010504;color:white;font-family:serif}canvas{position:fixed;touch-action:none;background:radial-gradient(ellipse at 50% 42%,#102f2c,#061918 57%,#020d10);cursor:pointer}
 details{position:fixed;right:12px;bottom:15px;text-align:right;font-size:14px}summary{list-style:none;cursor:pointer;font-size:22px;color:#ccffe6;padding:8px}section{background:#092822ee;padding:16px;border-radius:15px}label,button{display:inline-block;padding:9px;background:none;border:1px solid #caffdf55;color:white;cursor:pointer;border-radius:14px}input,audio:not([src]){display:none}audio{display:block;width:min(75vw,300px);margin-top:12px}
 </style><canvas id="sky"></canvas><audio webkit-playsinline id="song" controls playsinline preload="auto" src="wish.mp3" style="display:block;position:fixed;z-index:20;bottom:7%;left:50%;transform:translateX(-50%);width:min(80%,320px);height:42px;visibility:hidden"></audio>
-<style>body{margin:0;background:#05081a}#sky{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:radial-gradient(ellipse at 46% 43%,#34345c,#121735 53%,#05091a);touch-action:none}
-#bar{position:fixed;z-index:10;bottom:max(4vh,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;color:#d2ebde;font:12px Georgia;width:min(78vw,330px)}#toggle{color:inherit;border:0;padding:8px;background:none;font-size:18px}#seek{display:block;min-width:0;flex:1;accent-color:#c1f5d8;height:3px}#start{position:fixed;z-index:5;inset:0;width:100%;height:100%;border:0;background:none;color:#dff5e9;font:15px serif;letter-spacing:5px;padding:0;padding-top:44vh} [hidden]{display:none!important}</style>
-<style>#bar{opacity:0;pointer-events:none;transition:opacity .3s;background:#041613b0;padding:5px 12px;border-radius:32px}#bar.show{opacity:1;pointer-events:auto}#seek{height:22px;cursor:pointer}</style><div id="bar" hidden><button id="toggle" aria-label="播放或暂停">▶</button><input id="seek" type="range" min="0" max="231.59" step=".01" value="0"><span id="time">0:00</span></div><button id="start">轻触开启 · 愿与愁</button><script id="data" type="application/json">{"raw": "[00:00.00]愿与愁 - 林俊杰\n[00:01.83]词：小寒\n[00:02.56]曲：林俊杰\n[00:12.96]岁月在默数三四五六 第六天以后\n[00:19.78]人们开始存在宇宙 黑夜和白昼\n[00:27.12]呼吸第一口气的咽喉 最怕命运小偷\n[00:33.00]坏和美好我用血肉 去感受\n[00:39.43]问宿命是否 再多久 再持久 再永久\n[00:42.88]抵不了不朽\n[00:46.14]恋人从挥手 到牵手 到放手 到挥手\n[00:49.54]就该足够\n[00:52.89]对夜的长吼 我胸口 的伤口 随风陈旧\n[00:57.32]你我终会沦为尘埃漂流\n[01:01.53]等待花季烟雨稠\n[01:05.12]再化降水驻守\n[01:08.32]属于你的愿与愁\n[01:26.26]时间在倒数你在左右 多想踩碎沙漏\n[01:32.75]但能同时在同个宇宙 就不求滞留\n[01:40.59]呼吸下一口气的预谋 终究会被没收\n[01:47.13]漫天风雪我陪你颤抖 我们别回头\n[01:52.90]问宿命是否 再多久 再持久 再永久\n[01:56.25]抵不了不朽\n[01:59.56]恋人从挥手 到牵手 到放手 到挥手\n[02:02.85]就该足够\n[02:06.21]对夜的长吼 我胸口 的伤口 随风陈旧\n[02:10.44]你我终会沦为尘埃漂流\n[02:14.88]等待花季烟雨稠\n[02:18.31]再化降水驻守\n[02:21.62]属于你的愿与愁\n[02:26.25]能爱多久 想多久 是多久 是永久\n[02:29.49]爱过就不朽\n[02:32.88]那我不走 不分手 不放手 不挥手\n[02:36.11]十指紧扣\n[02:39.68]分岔路口 我伤口 贪与渴求\n[02:43.95]渺小微弱像尘埃漂流\n[02:48.31]等待花季烟雨稠\n[02:51.59]再化降水驻守\n[02:54.88]属于你的愿与愁\n[02:59.74]分岔路口 我胸口 的伤口 贪与渴求\n[03:03.90]渺小微弱像尘埃漂流\n[03:08.22]等待花季烟雨稠\n[03:11.68]再化降水驻守\n[03:14.96]只为重逢的时候\n[03:26.05]制作人 PRODUCER：林俊杰 JJ LIN\n[03:27.37]配唱制作 VOCAL PRODUCTION：许环良@奇大音乐\n[03:29.34]制作协力 PRODUCTION ASSISTANCE：黄冠龙 ALEX.D/周信廷 SHiN CHOU/宋立伟 Robin Song/蔡宥绮 Patti Tsai/蔡凯升 Kai Tsai\n[03:33.31]编曲 MUSIC ARRANGEMENT：林俊杰 JJ LIN/吴庆隆 Goh Kheng Long\n[03:35.30]吉他 GUITAR：黄冠龙 ALEX.D\n[03:36.25]弦乐 STRINGS：李琪弦乐团\n[03:37.34]和声编写 BACKGROUND VOCAL ARRANGEMENT：Billy Koh/林俊杰 JJ LIN\n[03:39.28]和声 BACKGROUND VOCALS：林俊杰 JJ LIN\n[03:40.49]录音室 RECORDING STUDIO：THE JFJ SINGULARITY（Taipei）\n[03:41.83]录音师 RECORDING ENGINEER：Billy Koh\n[03:42.84]混音室 MIXING STUDIO：mixHaus (Encino, CA)\n[03:43.90]混音师 MIXING ENGINEER：Richard Furch\n[03:44.93]后期母带处理制作人 MASTERING PRODUCER：林俊杰 JJ LIN\n[03:47.13]后期母带处理录音室 MASTERING STUDIO：Bernie Grundman Mastering, LA\n[03:49.12]后期母带处理录音师 MASTERING ENGINEER：Mike Bozzi"}</script><script>
+<style>body{margin:0;background:#05081a}#sky{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:radial-gradient(ellipse at 46% 43%,#152743,#080f22 53%,#020511);touch-action:none}
+#bar{position:fixed;z-index:10;bottom:max(4vh,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;color:#d2ebde;font:12px Georgia;width:min(78vw,330px)}#toggle{color:inherit;border:0;padding:8px;background:none;font-size:18px}#seek{display:block;min-width:0;flex:1;accent-color:#c1f5d8;height:3px}#start{position:fixed;z-index:5;inset:0;width:100%;height:100%;border:0;background:none;color:#dff5e9;font:15px serif;letter-spacing:5px;padding:0;padding-top:61vh} [hidden]{display:none!important}</style>
+<style>#bar{opacity:0;pointer-events:none;transition:opacity .3s;background:#041613b0;padding:5px 12px;border-radius:32px}#bar.show{opacity:1;pointer-events:auto}#seek{height:22px;cursor:pointer}</style><div id="bar" hidden><button id="toggle" aria-label="播放或暂停">▶</button><input id="seek" type="range" min="0" max="231.59" step=".01" value="0"><span id="time">0:00</span></div><button id="start">轻触星轨，开始聆听</button><script id="data" type="application/json">{"raw": "[00:00.00]愿与愁 - 林俊杰\n[00:01.83]词：小寒\n[00:02.56]曲：林俊杰\n[00:12.96]岁月在默数三四五六 第六天以后\n[00:19.78]人们开始存在宇宙 黑夜和白昼\n[00:27.12]呼吸第一口气的咽喉 最怕命运小偷\n[00:33.00]坏和美好我用血肉 去感受\n[00:39.43]问宿命是否 再多久 再持久 再永久\n[00:42.88]抵不了不朽\n[00:46.14]恋人从挥手 到牵手 到放手 到挥手\n[00:49.54]就该足够\n[00:52.89]对夜的长吼 我胸口 的伤口 随风陈旧\n[00:57.32]你我终会沦为尘埃漂流\n[01:01.53]等待花季烟雨稠\n[01:05.12]再化降水驻守\n[01:08.32]属于你的愿与愁\n[01:26.26]时间在倒数你在左右 多想踩碎沙漏\n[01:32.75]但能同时在同个宇宙 就不求滞留\n[01:40.59]呼吸下一口气的预谋 终究会被没收\n[01:47.13]漫天风雪我陪你颤抖 我们别回头\n[01:52.90]问宿命是否 再多久 再持久 再永久\n[01:56.25]抵不了不朽\n[01:59.56]恋人从挥手 到牵手 到放手 到挥手\n[02:02.85]就该足够\n[02:06.21]对夜的长吼 我胸口 的伤口 随风陈旧\n[02:10.44]你我终会沦为尘埃漂流\n[02:14.88]等待花季烟雨稠\n[02:18.31]再化降水驻守\n[02:21.62]属于你的愿与愁\n[02:26.25]能爱多久 想多久 是多久 是永久\n[02:29.49]爱过就不朽\n[02:32.88]那我不走 不分手 不放手 不挥手\n[02:36.11]十指紧扣\n[02:39.68]分岔路口 我伤口 贪与渴求\n[02:43.95]渺小微弱像尘埃漂流\n[02:48.31]等待花季烟雨稠\n[02:51.59]再化降水驻守\n[02:54.88]属于你的愿与愁\n[02:59.74]分岔路口 我胸口 的伤口 贪与渴求\n[03:03.90]渺小微弱像尘埃漂流\n[03:08.22]等待花季烟雨稠\n[03:11.68]再化降水驻守\n[03:14.96]只为重逢的时候\n[03:26.05]制作人 PRODUCER：林俊杰 JJ LIN\n[03:27.37]配唱制作 VOCAL PRODUCTION：许环良@奇大音乐\n[03:29.34]制作协力 PRODUCTION ASSISTANCE：黄冠龙 ALEX.D/周信廷 SHiN CHOU/宋立伟 Robin Song/蔡宥绮 Patti Tsai/蔡凯升 Kai Tsai\n[03:33.31]编曲 MUSIC ARRANGEMENT：林俊杰 JJ LIN/吴庆隆 Goh Kheng Long\n[03:35.30]吉他 GUITAR：黄冠龙 ALEX.D\n[03:36.25]弦乐 STRINGS：李琪弦乐团\n[03:37.34]和声编写 BACKGROUND VOCAL ARRANGEMENT：Billy Koh/林俊杰 JJ LIN\n[03:39.28]和声 BACKGROUND VOCALS：林俊杰 JJ LIN\n[03:40.49]录音室 RECORDING STUDIO：THE JFJ SINGULARITY（Taipei）\n[03:41.83]录音师 RECORDING ENGINEER：Billy Koh\n[03:42.84]混音室 MIXING STUDIO：mixHaus (Encino, CA)\n[03:43.90]混音师 MIXING ENGINEER：Richard Furch\n[03:44.93]后期母带处理制作人 MASTERING PRODUCER：林俊杰 JJ LIN\n[03:47.13]后期母带处理录音室 MASTERING STUDIO：Bernie Grundman Mastering, LA\n[03:49.12]后期母带处理录音师 MASTERING ENGINEER：Mike Bozzi"}</script><script>
 (function(){
 const sky=document.getElementById('sky')
 
@@ -16,7 +16,7 @@ onresize=resize;resize()
 const saved=JSON.parse(document.getElementById('data').textContent),song=document.getElementById('song'),start=document.getElementById('start'),bar=document.getElementById('bar'),seek=document.getElementById('seek'),toggle=document.getElementById('toggle')
 let timed=saved.raw.trim().split(/\r?\n/).map(row=>{let m=row.match(/\[(\d+):([\d.]+)\](.*)/);return [60*m[1]+Number(m[2]),m[3]]}).slice(3,43)
 let lines=timed.map(l=>l[1]),letters=Array.from(lines.join('　·　')),raw=saved.raw,begun=false
-start.textContent='轻触开启 · 愿与愁'
+start.textContent='轻触星轨，开始聆听'
 function fallback(){song.style.visibility="visible";song.style.display='block';start.hidden=false;start.textContent='请点击下方播放键'}
 song.addEventListener('error',fallback)
 start.onclick=()=>{start.textContent='正在开启…';setTimeout(()=>{if(!begun)fallback()},4000);let result=song.play();if(result)result.catch(fallback)}
@@ -47,10 +47,6 @@ function paintFlower(){c.fillStyle='#fff6df';c.beginPath();for(let i=0;i<8;i++){
 
 
 const snow=make(600,()=>[R()*420-210,R()*746,R(),R()]),spark=make(1550,()=>[R(),R(),R(),R()]),cl=x=>Math.min(1,Math.max(0,x))
-function paintCard(){c.fillStyle='#141c41';c.fillRect(-75,-75,150,150);glow(10,-24,72,'#9582ff99');dot(6,-15,34,'#fff6dc');dot(16,-24,32,'#393767');flower(-35,-35,6,0);flower(42,8,4,0);c.font='18px serif';c.fillStyle='white';c.fillText('愿 与 愁',0,40);c.font='10px serif';c.fillText('林 俊 杰',0,60)}
-
-
-
 function sprite(width,scale,paint){
  const img=document.createElement('canvas');img.width=img.height=width
  const main=c;c=img.getContext('2d');c.setTransform(scale,0,0,scale,width/2,width/2)
@@ -58,14 +54,7 @@ function sprite(width,scale,paint){
 }
 const blossom=sprite(256,60,()=>paintFlower(0,0,1,0))
 function flower(x,y,r,a){c.save();c.translate(x,y);c.rotate(a);let b=r*128/60;c.drawImage(blossom,-b,-b,2*b,2*b);c.restore()}
-const cover=sprite(520,2,()=>paintCard(0,0,150,0))
-function card(x,y,size,a){let b=size*130/150;c.save();c.translate(x,y);c.rotate(a);c.drawImage(cover,-b,-b,2*b,2*b);c.restore()}
-const haze=sprite(48,4,()=>glow(0,0,6,'#cceeff8a'))
 const dust=make(950,n=>[8*S(n*37),11*C(n*21),.45+.72*S(n*9)**2])
-function box(){
-c.save();c.translate(0,371+4*S(t*3));c.rotate(.075);let g=c.createLinearGradient(-75,0,75,0);g.addColorStop(0,'#9da9ef');g.addColorStop(1,'#34366a');c.fillStyle=g;c.fillRect(-68,-28,136,98);c.fillStyle='#f7fff4';c.fillRect(-10,-28,20,98)
-let v=cl((t-1.05)*1.85);c.translate(0,-v*v*165);c.rotate(-v*.48);c.fillStyle='#bcbfff';c.fillRect(-74,-49,148,29);c.fillStyle='#f8fffa';c.fillRect(-10,-49,20,29)
-for(let j of [-1,1]){c.beginPath();c.moveTo(0,-50);c.bezierCurveTo(j*64,-130,j*79,-28,0,-50);c.lineWidth=10;c.strokeStyle='#f3fff7';c.stroke()}flower(0,-52,16,0);c.restore()}
 const rows=[[0,'愿与愁'],[5,'林俊杰'],[9,'词 · 小寒'],...timed,...[75,81,204,210,216,222,228].map((x,i)=>[x,i%2?'林俊杰':'愿与愁'])].sort((a,b)=>a[0]-b[0])
 // Each glyph has one fixed coordinate on a single moving ribbon.
 const tau=2*pi, pitch=72, count=31, tape=[]
@@ -82,7 +71,7 @@ function glyph(ch,light){
  const key=ch+(light?'1':'0')
  if(!glyphs.has(key))glyphs.set(key,sprite(96,1,()=>{
  c.font=(light?'600 ':'')+'56px "PingFang SC","Microsoft YaHei",sans-serif'
- c.shadowBlur=light?18:12;c.shadowColor=light?'#fbbaff':'#d8daff'
+ c.shadowBlur=light?18:12;c.shadowColor=light?'#ffb679':'#d8daff'
  c.fillStyle=light?'#ffe7ca':'#f7fffc';c.fillText(ch,0,0)
  }))
  return glyphs.get(key)
@@ -94,11 +83,11 @@ function position(t){
  return [i,i+f-.24*S(tau*f)/tau,f]
 }
 function point(v){
- let q=tau*v,z=C(q),r=97-28*v,x=r*S(q)
- return [x,373-pitch*v-.27*x+.32*(r*z-97),z,r]
+ let q=tau*v,z=C(q),r=(97-28*v)*(1-neck)+(28+144*(v/3)**2)*neck,x=r*S(q)
+ return [x,373-pitch*v-.22*x+.24*(r*z-97+69*neck),z,r]
 }
 function tree(clock,p){
- let [active,pos,phase]=position(clock),rise=cl((clock-2.8)/4.8)
+ let [active,pos,phase]=position(clock),rise=cl((clock-3)/7)
  function fade(v){return cl((3.12-v)*2.3)*cl((v+2.85)*3)*cl((rise*6.5-2.85-v)*2.5)}
  c.fillStyle='#c6baff';for(let n=0;n<950;n++){
  if((n*347%950)>950*quality)continue
@@ -126,6 +115,69 @@ function schedule(){if(!pending){pending=true;requestAnimationFrame(draw)}}
 for(const ev of ['play','pause','seeked','seeking','ended','playing','waiting','ratechange'])song.addEventListener(ev,()=>{valid=false;schedule()})
 window.addEventListener('resize',schedule)
 document.addEventListener('visibilitychange',()=>{valid=false;schedule()})
+let neck=0
+const smooth=x=>{x=cl(x);return x*x*(3-2*x)},up=(a,b)=>smooth((t-a)/(b-a)),span=(a,b,c,d)=>up(a,b)-up(c,d)
+function label(str,y,size,alpha,col='#fff4df'){
+ c.globalAlpha=cl(alpha);c.fillStyle=col;c.font=size+'px "Songti SC", "Noto Serif CJK SC",serif';c.fillText(str,0,y,375)
+}
+function scene(){
+ const intro=1-up(1,5),end=up(196,207),love=up(146.25,149.49),snowstorm=span(101,107,111,115)
+ const rains=[61.53,134.88,168.31,188.22],rain=Math.max(...rains.map(a=>span(a-3,a+3,a+8,a+13)))
+ neck=span(82,87,96,103)
+ const warm=cl(.24*rain+.64*love+.25*end)
+ c.globalAlpha=.85;glow(-106,220,330,'#26518270')
+ c.globalAlpha=.5+warm*.5;glow(120,475,340,warm>.01?'rgba(229,102,76,'+(.08+.36*warm)+')':'#8763ac14')
+ let drift=t*(1-.35*end)
+ for(let [x,y,r,b] of snow){
+  if(b>quality)continue
+  let v=(y+drift*(1+5*r))%776-15,u=x+7*S(drift*.22+y)
+  c.globalAlpha=(.2+.7*b)*(.73+.27*S(2*t+y))
+  c.fillStyle=b>.78?'#ffdec7':'#d9ebff'
+  if(r>.964)flower(u,v,1.3+b*.9,.1*t)
+  else c.fillRect(u,v,.38+r,.38+r)
+ }
+ if(rain+snowstorm>0){
+ c.save();c.rotate(.12+.52*snowstorm);c.fillStyle='#d5edff'
+ for(let i=0;i<260;i++){
+ let [x,y,r,b]=snow[i];c.globalAlpha=(rain*.4+snowstorm*.84)*b
+ c.fillRect(1.95*x+100,(y+t*(100+110*b))%920-140,.7+r*snowstorm,1+rain*13*r+snowstorm*1.6)}
+ c.restore()}
+ let show=up(3,6)*(1-up(195,205))
+ tree(t,show)
+ const pair=span(46.14,47.8,48.2,49.54)+span(119.56,121,121.4,122.85)+up(146.25,156.11)
+ const meet=up(191.68,199),orbitY=318*intro+94*(1-intro)+end*220
+ let xmag=126*(1-pair)+18*pair-12*meet,a=t*.31+.4
+ function orbit(q,j){
+ let x=xmag*C(q),y=orbitY+(.28*xmag*S(q)-x*.23)*j
+ return [x,y]}
+ for(let j of [-1,1]){
+ let color=j<0?'#89d5ff':'#ffc489'
+ c.strokeStyle=color;c.lineWidth=.8;c.globalAlpha=.29*(1-end);c.beginPath()
+ for(let i=0;i<=140;i++)c.lineTo(...orbit(i*tau/140,j))
+ c.stroke()
+ for(let i=72;i>=0;i--){
+ let q=(j<0?0:pi)+a+(t<80?5*pi-15.28:t<130?12*pi-37.94:15*pi-48.76)*pair-(t-156)*.31*up(155,157)-i*.013
+ let [x,y]=orbit(q,j)
+ c.globalAlpha=.76*(1-i/72)**2
+ if(i)dot(x,y,.9,color)
+ else{c.globalAlpha=1;glow(x,y,40,color+'aa');dot(x,y,3.2,color);flower(x,y,6,.1*t)}
+ }}
+ if(neck>0)for(let j=0;j<110;j++){c.globalAlpha=neck*.7;let f=(j*.618+t*.42)%1;dot(S(j*6.7)*(2+58*f*f),369+195*f,.8,'#ffcd91')}
+ if(rain>0)for(let i=0;i<9;i++){
+ let f=(t*.72+i*.63)%1;c.strokeStyle='#c0dfff';c.globalAlpha=rain*(1-f)*.56;c.beginPath();c.ellipse(160*S(i*22),580+i*14,44*f,7*f,0,0,tau);c.stroke()}
+ label('愿 与 愁',184,37,intro);label('林 俊 杰',228,14,intro*.8,'#d4e2ff')
+ label('D U S T   &   A S H E S',466,12,intro*.88)
+ const row=timed.filter(([at])=>at<=t).pop()
+ if(row&&t<204){
+ let alpha=cl((t-row[0])*4)*(1-span(73,75,85,86.26))*(1-up(201,204))
+ label(row[1],657,18,alpha)
+ }
+ label('愿 与 愁',420,30,end)
+ label('林 俊 杰   ·   词  小 寒',460,13,end*.8,'#d2defa')
+ label('爱过就不朽',543,17,end)
+ c.globalAlpha=1
+}
+
 function draw(ms){
 pending=false
 
@@ -139,16 +191,7 @@ if(valid&&!song.paused&&dt<.078){
 }
 valid=true
 c.globalAlpha=1;c.clearRect(-210,0,420,746);c.textBaseline='middle';c.textAlign='center'
-let p=cl((t-2.75)/1.45);p=p*p*(3-2*p)
-if(t<3){c.fillStyle='#06091a';c.globalAlpha=1-p;c.fillRect(-210,0,420,746)}
-if(t<1.7){c.globalAlpha=cl((1.7-t)*4);box()}
-if(t>1.45){
-c.fillStyle='#efffff';for(let [x,y,s,b] of snow){if(b>.15&&b<.15+(1-quality)*.64)continue;c.globalAlpha=p*(.18+.62*b);let X=x+S(t*.5+y)*8,Y=(y+t*(7+s*18))%770-12;if(b>.967)c.drawImage(haze,X-6,Y-6,12,12);let r=.25+s*s;c.fillRect(X-r,Y-r,r*1.8,r*1.8)}
-
-c.globalAlpha=p;glow(0,83,86,'#a18bff55');dot(0,82,21,'#fff6eb');dot(7,76,20,'#161735')
-for(let j=0;j<16;j++){c.globalAlpha=p*(.55+.4*S(t*1.3+j));flower(180*S(j*38),50+j*44,1.4+j%3,t*.08)}
-tree(t,p)
-c.globalAlpha=cl((t-1.45)*4);card(-166*p,372+208*p,154-110*p,-.12*p)}
+scene()
 if(begun&&!song.paused&&!song.ended)schedule()}
 draw(performance.now())
 })()
