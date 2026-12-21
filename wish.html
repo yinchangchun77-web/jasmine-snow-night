@@ -4,8 +4,8 @@ body{margin:0;background:#010504;color:white;font-family:serif}canvas{position:f
 details{position:fixed;right:12px;bottom:15px;text-align:right;font-size:14px}summary{list-style:none;cursor:pointer;font-size:22px;color:#ccffe6;padding:8px}section{background:#092822ee;padding:16px;border-radius:15px}label,button{display:inline-block;padding:9px;background:none;border:1px solid #caffdf55;color:white;cursor:pointer;border-radius:14px}input,audio:not([src]){display:none}audio{display:block;width:min(75vw,300px);margin-top:12px}
 </style><canvas id="sky"></canvas><audio webkit-playsinline id="song" controls playsinline preload="auto" src="wish.mp3" style="display:block;position:fixed;z-index:20;bottom:7%;left:50%;transform:translateX(-50%);width:min(80%,320px);height:42px;visibility:hidden"></audio>
 <style>body{margin:0;background:#05081a}#sky{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:radial-gradient(ellipse at 46% 43%,#152743,#080f22 53%,#020511);touch-action:none}
-#bar{position:fixed;z-index:10;bottom:max(4vh,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;color:#d2ebde;font:12px Georgia;width:min(78vw,330px)}#toggle{color:inherit;border:0;padding:8px;background:none;font-size:18px}#seek{display:block;min-width:0;flex:1;accent-color:#c1f5d8;height:3px}#start{position:fixed;z-index:5;inset:0;width:100%;height:100%;border:0;background:none;color:#dff5e9;font:15px serif;letter-spacing:5px;padding:0;padding-top:61vh} [hidden]{display:none!important}</style>
-<style>#bar{opacity:0;pointer-events:none;transition:opacity .3s;background:#041613b0;padding:5px 12px;border-radius:32px}#bar.show{opacity:1;pointer-events:auto}#seek{height:22px;cursor:pointer}</style><div id="bar" hidden><button id="toggle" aria-label="播放或暂停">▶</button><input id="seek" type="range" min="0" max="231.59" step=".01" value="0"><span id="time">0:00</span></div><button id="start">轻触星轨，开始聆听</button><script id="data" type="application/json">{"raw": "[00:00.00]愿与愁 - 林俊杰\n[00:01.83]词：小寒\n[00:02.56]曲：林俊杰\n[00:12.96]岁月在默数三四五六 第六天以后\n[00:19.78]人们开始存在宇宙 黑夜和白昼\n[00:27.12]呼吸第一口气的咽喉 最怕命运小偷\n[00:33.00]坏和美好我用血肉 去感受\n[00:39.43]问宿命是否 再多久 再持久 再永久\n[00:42.88]抵不了不朽\n[00:46.14]恋人从挥手 到牵手 到放手 到挥手\n[00:49.54]就该足够\n[00:52.89]对夜的长吼 我胸口 的伤口 随风陈旧\n[00:57.32]你我终会沦为尘埃漂流\n[01:01.53]等待花季烟雨稠\n[01:05.12]再化降水驻守\n[01:08.32]属于你的愿与愁\n[01:26.26]时间在倒数你在左右 多想踩碎沙漏\n[01:32.75]但能同时在同个宇宙 就不求滞留\n[01:40.59]呼吸下一口气的预谋 终究会被没收\n[01:47.13]漫天风雪我陪你颤抖 我们别回头\n[01:52.90]问宿命是否 再多久 再持久 再永久\n[01:56.25]抵不了不朽\n[01:59.56]恋人从挥手 到牵手 到放手 到挥手\n[02:02.85]就该足够\n[02:06.21]对夜的长吼 我胸口 的伤口 随风陈旧\n[02:10.44]你我终会沦为尘埃漂流\n[02:14.88]等待花季烟雨稠\n[02:18.31]再化降水驻守\n[02:21.62]属于你的愿与愁\n[02:26.25]能爱多久 想多久 是多久 是永久\n[02:29.49]爱过就不朽\n[02:32.88]那我不走 不分手 不放手 不挥手\n[02:36.11]十指紧扣\n[02:39.68]分岔路口 我伤口 贪与渴求\n[02:43.95]渺小微弱像尘埃漂流\n[02:48.31]等待花季烟雨稠\n[02:51.59]再化降水驻守\n[02:54.88]属于你的愿与愁\n[02:59.74]分岔路口 我胸口 的伤口 贪与渴求\n[03:03.90]渺小微弱像尘埃漂流\n[03:08.22]等待花季烟雨稠\n[03:11.68]再化降水驻守\n[03:14.96]只为重逢的时候\n[03:26.05]制作人 PRODUCER：林俊杰 JJ LIN\n[03:27.37]配唱制作 VOCAL PRODUCTION：许环良@奇大音乐\n[03:29.34]制作协力 PRODUCTION ASSISTANCE：黄冠龙 ALEX.D/周信廷 SHiN CHOU/宋立伟 Robin Song/蔡宥绮 Patti Tsai/蔡凯升 Kai Tsai\n[03:33.31]编曲 MUSIC ARRANGEMENT：林俊杰 JJ LIN/吴庆隆 Goh Kheng Long\n[03:35.30]吉他 GUITAR：黄冠龙 ALEX.D\n[03:36.25]弦乐 STRINGS：李琪弦乐团\n[03:37.34]和声编写 BACKGROUND VOCAL ARRANGEMENT：Billy Koh/林俊杰 JJ LIN\n[03:39.28]和声 BACKGROUND VOCALS：林俊杰 JJ LIN\n[03:40.49]录音室 RECORDING STUDIO：THE JFJ SINGULARITY（Taipei）\n[03:41.83]录音师 RECORDING ENGINEER：Billy Koh\n[03:42.84]混音室 MIXING STUDIO：mixHaus (Encino, CA)\n[03:43.90]混音师 MIXING ENGINEER：Richard Furch\n[03:44.93]后期母带处理制作人 MASTERING PRODUCER：林俊杰 JJ LIN\n[03:47.13]后期母带处理录音室 MASTERING STUDIO：Bernie Grundman Mastering, LA\n[03:49.12]后期母带处理录音师 MASTERING ENGINEER：Mike Bozzi"}</script><script>
+#bar{position:fixed;z-index:10;bottom:max(4vh,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;color:#d2ebde;font:12px Georgia;width:min(78vw,330px)}#toggle{color:inherit;border:0;padding:8px;background:none;font-size:18px}#seek{display:block;min-width:0;flex:1;accent-color:#c1f5d8;height:3px}#start{position:fixed;z-index:5;inset:0;width:100%;height:100%;border:0;background:none;color:#dff5e9;font:15px serif;letter-spacing:5px;padding:0;padding-top:55vh} [hidden]{display:none!important}</style>
+<style>#bar{opacity:0;pointer-events:none;transition:opacity .3s;background:#041613b0;padding:5px 12px;border-radius:32px}#bar.show{opacity:1;pointer-events:auto}#seek{height:22px;cursor:pointer}</style><div id="bar" hidden><button id="toggle" aria-label="播放或暂停">▶</button><input id="seek" type="range" min="0" max="231.59" step=".01" value="0"><span id="time">0:00</span></div><button id="start">轻触聆听</button><script id="data" type="application/json">{"raw": "[00:00.00]愿与愁 - 林俊杰\n[00:01.83]词：小寒\n[00:02.56]曲：林俊杰\n[00:12.96]岁月在默数三四五六 第六天以后\n[00:19.78]人们开始存在宇宙 黑夜和白昼\n[00:27.12]呼吸第一口气的咽喉 最怕命运小偷\n[00:33.00]坏和美好我用血肉 去感受\n[00:39.43]问宿命是否 再多久 再持久 再永久\n[00:42.88]抵不了不朽\n[00:46.14]恋人从挥手 到牵手 到放手 到挥手\n[00:49.54]就该足够\n[00:52.89]对夜的长吼 我胸口 的伤口 随风陈旧\n[00:57.32]你我终会沦为尘埃漂流\n[01:01.53]等待花季烟雨稠\n[01:05.12]再化降水驻守\n[01:08.32]属于你的愿与愁\n[01:26.26]时间在倒数你在左右 多想踩碎沙漏\n[01:32.75]但能同时在同个宇宙 就不求滞留\n[01:40.59]呼吸下一口气的预谋 终究会被没收\n[01:47.13]漫天风雪我陪你颤抖 我们别回头\n[01:52.90]问宿命是否 再多久 再持久 再永久\n[01:56.25]抵不了不朽\n[01:59.56]恋人从挥手 到牵手 到放手 到挥手\n[02:02.85]就该足够\n[02:06.21]对夜的长吼 我胸口 的伤口 随风陈旧\n[02:10.44]你我终会沦为尘埃漂流\n[02:14.88]等待花季烟雨稠\n[02:18.31]再化降水驻守\n[02:21.62]属于你的愿与愁\n[02:26.25]能爱多久 想多久 是多久 是永久\n[02:29.49]爱过就不朽\n[02:32.88]那我不走 不分手 不放手 不挥手\n[02:36.11]十指紧扣\n[02:39.68]分岔路口 我伤口 贪与渴求\n[02:43.95]渺小微弱像尘埃漂流\n[02:48.31]等待花季烟雨稠\n[02:51.59]再化降水驻守\n[02:54.88]属于你的愿与愁\n[02:59.74]分岔路口 我胸口 的伤口 贪与渴求\n[03:03.90]渺小微弱像尘埃漂流\n[03:08.22]等待花季烟雨稠\n[03:11.68]再化降水驻守\n[03:14.96]只为重逢的时候\n[03:26.05]制作人 PRODUCER：林俊杰 JJ LIN\n[03:27.37]配唱制作 VOCAL PRODUCTION：许环良@奇大音乐\n[03:29.34]制作协力 PRODUCTION ASSISTANCE：黄冠龙 ALEX.D/周信廷 SHiN CHOU/宋立伟 Robin Song/蔡宥绮 Patti Tsai/蔡凯升 Kai Tsai\n[03:33.31]编曲 MUSIC ARRANGEMENT：林俊杰 JJ LIN/吴庆隆 Goh Kheng Long\n[03:35.30]吉他 GUITAR：黄冠龙 ALEX.D\n[03:36.25]弦乐 STRINGS：李琪弦乐团\n[03:37.34]和声编写 BACKGROUND VOCAL ARRANGEMENT：Billy Koh/林俊杰 JJ LIN\n[03:39.28]和声 BACKGROUND VOCALS：林俊杰 JJ LIN\n[03:40.49]录音室 RECORDING STUDIO：THE JFJ SINGULARITY（Taipei）\n[03:41.83]录音师 RECORDING ENGINEER：Billy Koh\n[03:42.84]混音室 MIXING STUDIO：mixHaus (Encino, CA)\n[03:43.90]混音师 MIXING ENGINEER：Richard Furch\n[03:44.93]后期母带处理制作人 MASTERING PRODUCER：林俊杰 JJ LIN\n[03:47.13]后期母带处理录音室 MASTERING STUDIO：Bernie Grundman Mastering, LA\n[03:49.12]后期母带处理录音师 MASTERING ENGINEER：Mike Bozzi"}</script><script>
 (function(){
 const sky=document.getElementById('sky')
 
@@ -16,7 +16,7 @@ onresize=resize;resize()
 const saved=JSON.parse(document.getElementById('data').textContent),song=document.getElementById('song'),start=document.getElementById('start'),bar=document.getElementById('bar'),seek=document.getElementById('seek'),toggle=document.getElementById('toggle')
 let timed=saved.raw.trim().split(/\r?\n/).map(row=>{let m=row.match(/\[(\d+):([\d.]+)\](.*)/);return [60*m[1]+Number(m[2]),m[3]]}).slice(3,43)
 let lines=timed.map(l=>l[1]),letters=Array.from(lines.join('　·　')),raw=saved.raw,begun=false
-start.textContent='轻触星轨，开始聆听'
+start.textContent='轻触聆听'
 function fallback(){song.style.visibility="visible";song.style.display='block';start.hidden=false;start.textContent='请点击下方播放键'}
 song.addEventListener('error',fallback)
 start.onclick=()=>{start.textContent='正在开启…';setTimeout(()=>{if(!begun)fallback()},4000);let result=song.play();if(result)result.catch(fallback)}
@@ -56,46 +56,13 @@ const blossom=sprite(256,60,()=>paintFlower(0,0,1,0))
 function flower(x,y,r,a){c.save();c.translate(x,y);c.rotate(a);let b=r*128/60;c.drawImage(blossom,-b,-b,2*b,2*b);c.restore()}
 const tau=2*pi
 const cues=[[4.8,'愿与愁'],[9,'林俊杰'],...timed,[204,'']]
-const silk=make(1650,i=>[R()*tau,R(),R(),i%2?1:-1])
-function cosmos(pair,end,meet,intro){
- const cy=351-28*intro-38*end
- function path(q,j,r){
- let x=r*C(q),y=r*.72*S(q)
- let theta=j*(.63-.44*pair)+.12*S(t*.13)
- return [x*C(theta)-y*S(theta),cy+x*S(theta)+y*C(theta)]}
- c.save();c.globalCompositeOperation='lighter'
- for(let j of [-1,1]){
- let col=j===1?'#ffc794':'#7abfff'
- c.strokeStyle=col;c.lineWidth=.65
- for(let n=0;n<3;n++){
- c.globalAlpha=(.4-n*.13)*(1-end)*(1-neck*.88)
- c.beginPath();for(let i=0;i<=144;i++)c.lineTo(...path(i*tau/144,j,179+n*6));c.stroke()}
- let a=t*.28+j*pi/2
- for(let i=0;i<95;i++){
- let [x,y]=path(a-i*.009,j,179)
- let f=pair*(1-meet)+meet
- x=x*(1-f)+j*(16-10*meet+2*S(t))*f
- y=y*(1-f)+(cy-85*(1-meet)+i*.18)*f
- c.globalAlpha=(1-i/95)**2
- if(i){c.globalAlpha*=1-f;dot(x,y,1.25,col)}
- else{glow(x,y,62,col+'88');glow(x,y,20,col);flower(x,y,7,.15*t);dot(x,y,2.6,'white')}
- }}
- for(let [q,r,b,j] of silk){
- if(b>quality)continue
- let angle=q+t*(.07+.018*r)*j
- let [x,y]=path(angle,j,183+(r-.5)**3*338+5*S(q*7+t))
- if(neck>0){let h=((q/tau+t*.103)%1-.5)*360;x+=((h*h*.003+3)*j*(.42+.58*r)-x)*neck;y+=(cy+h-y)*neck}
- c.globalAlpha=(1-end)*(.10+.6*b*b)*(.64+.36*S(4*t+q*50))*(Math.abs(y-cy)<50?.36:1)
- c.fillStyle=j===1?'#ffcf96':'#9ed5ff';c.fillRect(x,y,.45+b,.45+b)}
- c.restore()
-}
 function verse(){
  let i=cues.filter(x=>t>=x[0]).length-1;if(i<0||!cues[i][1])return
  let [at,txt]=cues[i],duration=cues[i+1][0]-at,age=t-at
  if(at===68.32)duration=6.5
  if(age>duration)return
  let lines=txt.split(' ');if(lines.length>2)lines=[lines[0],lines.slice(1).join(' ')]
- let center=351-38*up(203,210),accent=at===149.49||at===194.96
+ let center=321+20*S(.06*t),accent=at===149.49||at===194.96
  c.save();glow(0,center,154,'#050b1ae6')
  lines.forEach((line,l)=>{
  let size=Math.min(accent?36:lines.length===1?29:25,301/line.length)
@@ -110,7 +77,8 @@ function verse(){
  c.globalAlpha=f*(1-d);c.fillStyle=accent?'#ffdeb0':l?'#c7e3ff':'#fff6e7'
  c.shadowColor=accent?'#ffad6b':'#84beff';c.shadowBlur=9*k
  c.fillText(line[n],x,y);c.shadowBlur=0
- if(d>0)for(let m=0;m<9;m++){c.globalAlpha=4*d*(1-d)*.65;c.fillRect(x+S(n*8+m)*d*24,y-C(n+m)*d*36,1.3,1.3)}
+ let a=1-f+d
+ if(a>0&&a<1)for(let m=0;m<19;m++){c.globalAlpha=4*a*(1-a)*.78;c.fillRect(x+S(n*8+m)*a*83,y-C(n+m)*a*88,1.25,1.25)}
  }})
  c.restore()
 }
@@ -124,41 +92,93 @@ const smooth=x=>{x=cl(x);return x*x*(3-2*x)},up=(a,b)=>smooth((t-a)/(b-a)),span=
 function label(str,y,size,alpha,col='#fff4df'){
  c.globalAlpha=cl(alpha);c.fillStyle=col;c.font=size+'px "Songti SC", "Noto Serif CJK SC",serif';c.fillText(str,0,y,375)
 }
-function scene(){
- const intro=1-up(2,4.8),end=up(203,210),love=up(146.25,149.49),snowstorm=span(101,107,111,115)
- const rains=[61.53,134.88,168.31,188.22],rain=Math.max(...rains.map(a=>span(a-3,a+3,a+8,a+13)))
- neck=span(82,87,96,103)
- const warm=cl(.24*rain+.64*love+.25*end)
- c.globalAlpha=.85;glow(-106,220,330,'#26518270')
- c.globalAlpha=.5+warm*.5;glow(120,475,340,warm>.01?'rgba(229,102,76,'+(.08+.36*warm)+')':'#8763ac14')
- let drift=t*(1-.35*end)
- for(let [x,y,r,b] of snow){
-  if(b>quality)continue
-  let v=(y+drift*(1+5*r))%776-15,u=x+7*S(drift*.22+y)
-  c.globalAlpha=(.2+.7*b)*(.73+.27*S(2*t+y))
-  c.fillStyle=b>.78?'#ffdec7':'#d9ebff'
-  if(r>.964)flower(u,v,1.3+b*.9,.1*t)
-  else c.fillRect(u,v,.38+r,.38+r)
+let seed=731
+const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
+const clouds=sprite(1200,1.32,()=>{
+ c.globalCompositeOperation='lighter'
+ for(let n=0;n<19000;n++){
+ let u=rand(),angle=u*6.8+(n%2)*pi+(rand()+rand()-1)*.62
+ let rad=24+u*375+(rand()+rand()-1)*55
+ let x=rad*C(angle),y=rad*S(angle)*.72
+ if(n<1200){c.globalAlpha=.028;glow(x,y,rand()*57+7,n%2?'#569cef':'#c282cb')}
+ else {c.globalAlpha=rand()**3*.67;c.fillStyle=n%3?'#a1caff':'#ffdebe';let r=.2+rand()**4*1.3;c.fillRect(x,y,r,r)}
  }
- if(rain+snowstorm>0){
- c.save();c.rotate(.12+.52*snowstorm);c.fillStyle='#d5edff'
- for(let i=0;i<260;i++){
- let [x,y,r,b]=snow[i];c.globalAlpha=(rain*.4+snowstorm*.84)*b
- c.fillRect(1.95*x+100,(y+t*(100+110*b))%920-140,.7+r*snowstorm,1+rain*13*r+snowstorm*1.6)}
- c.restore()}
- const pair=span(46.14,47.8,48.2,49.54)+span(119.56,121,121.4,122.85)+up(146.25,156.11)
- cosmos(pair,end,up(191.68,199),intro)
+})
+const motes=make(1280,i=>[rand(),rand(),rand(),rand(),i%2?1:-1])
+function beacon(x,y,r,col){
+ c.save();c.translate(x,y);c.scale(r,r);c.globalCompositeOperation='lighter'
+ glow(0,0,49,col+'66');glow(0,0,18,col);glow(0,0,7,'#fff8dc')
+ c.scale(1,.045);glow(0,0,57,col);c.scale(1,1/.045);flower(0,0,5,.05);c.restore()
+}
+function planet(y,heat){
+ c.save();c.translate(0,y)
+ let g=c.createLinearGradient(0,-70,0,100)
+ g.addColorStop(0,'#02081400');g.addColorStop(.38,heat?'#ff925744':'#568ccc3a');g.addColorStop(.41,'#0a1329');g.addColorStop(.65,'#030717');g.addColorStop(1,'#010410')
+ c.beginPath();c.arc(0,690,690,0,tau);c.fillStyle=g;c.shadowColor=heat?'#ff8754':'#65baff';c.shadowBlur=24*k*c.globalAlpha;c.fill();c.lineWidth=1;c.strokeStyle=heat?'#ffdfb6':'#bfeaff';c.stroke();c.shadowBlur=0
+ let x=105*S(t*.045-1);beacon(x,690-Math.sqrt(690**2-x*x),1.3,heat?'#ffad65':'#80bcff')
+ c.restore()
+}
+function scene(){
+ const intro=1-up(1,6),birth=begun?up(.1,6):1,close=up(196,212),heat=up(147,151),burst=span(148.7,149.6,150,155)
+ const glass=span(81,86,96,102),storm=span(100,107,111,115),rain=Math.max(...[61,135,168,188].map(x=>span(x-4,x+2,x+7,x+12)))
+ const join=span(46,47.7,48.1,49.6)+span(119.4,121,121.4,123)+span(145,149.4,150,154)+up(193,201)
+ const cy=321+20*S(.06*t),size=1-.72*close
+ c.fillStyle='#020514';c.fillRect(-210,0,420,746)
+ c.save();c.translate(0,cy);c.rotate(-.63+t*.039+glass*.8);let scale=(.09+.91*birth)*(1+.24*S(t*.08)+burst*.62)
+ c.scale(scale,scale);c.globalAlpha=(1-.9*close)*(.82-.52*glass);c.drawImage(clouds,-455,-455,910,910);c.restore()
+ c.globalAlpha=birth*(1-close*.8);glow(-89,205,262,'#2340786b')
+ c.globalAlpha=birth*(.23+.65*heat)*(1-close);glow(91,471,314,'#df623d92')
+ c.globalAlpha=1
+ for(let [x,y,r,b] of snow){
+ let z=.24+((r+t*.011)%1)*.76,X=x*birth/z,Y=cy+(y-cy)*birth/z
+ c.globalAlpha=birth*(.2+.65*b)*(.67+.33*S(t*2+y))*(1-close*.8)
+ if(r>.975)flower(X,Y,1.4,.1*t);else {c.fillStyle='#e6efff';c.fillRect(X,Y,b+ .35,b+.35)}
+ }
+ const theta=.48*S(t*.094)+.26,orbit=(a,j,r)=>{
+ let x=r*C(a),y=r*.74*S(a),rot=theta*j
+ return [x*C(rot)-y*S(rot),x*S(rot)+y*C(rot)]}
+ c.save();c.translate(0,cy);c.globalCompositeOperation='lighter'
+ for(let [a,b,d,e,j] of motes){
+ if(d>quality)continue
+ let q=a*tau+t*.17*j,r=175+20*S(3*q+t*.33)+58*(b-.5)**3+9*(e-.5)
+ let [x,y]=orbit(q,j,r)
+ let h=((a+.115*t)%1-.5)*367
+ x+=(C(11*a+t*2+b*5)*(4+h*h*.0038)*(e*.46+.54)-x)*glass
+ y+=(h-y)*glass
+ let f=1+burst*(.15+3*e)
+ c.globalAlpha=(.16+.68*b)*(.65+.35*S(t*2+d*60))*(1-close)
+ c.fillStyle=j>0||heat>.55?'#ffc27e':'#95d6ff'
+ let w=.5+d*1.35+glass*.38;c.fillRect(x*f*birth,y*f*birth,w,w)
+ }
+ for(let j of [-1,1]){
+ let col=j>0?'#ffb379':'#7bd7ff'
+ for(let i=125;i>=0;i--){
+ let q=t*.34+.7-i*.007+(j>0?pi:0)
+ let [x,y]=orbit(q,j,175+20*S(3*q+t*.33))
+ y*=1+.2*Math.exp(-y*y/6400);x=(x*(1-join)+j*(10-1*close)*join)*birth
+ y=(y*(1-join)-join*82*(1-close))*birth-98*(1-birth)
+ c.globalAlpha=i?(1-i/125)**2*(1-join)*.8:1
+ if(i)dot(x,y,1.5-i*.009,col);else beacon(x,y,1+.18*S(t*2)+burst,col)
+ }}
+ c.restore()
+ if(burst>0){c.globalAlpha=.38*burst;glow(0,cy-82,350,'#ffbc76')}
+ if(storm+rain>0){
+ for(let [a,b,d,e] of motes.slice(0,270)){
+ c.globalAlpha=(storm*.76+rain*.4)*d
+ let y=(a*820+t*(77+180*e))%820-30
+ let x=(b-.5)*690-(y-373)*(.1+storm*.45)
+ c.strokeStyle='#e3f5ff';c.lineWidth=.55+storm*e;c.beginPath();c.moveTo(x,y);c.lineTo(x-1-4*storm,y+rain*14+storm*6);c.stroke()}
+ }
+ if(birth>.02&&close<.98){c.globalAlpha=(1-close)*birth;planet(612+28*C(t*.072)+65*glass,heat>.4)}
+ c.globalAlpha=1
+ if(rain)for(let n=0;n<9;n++){let f=(t*.75+n*.38)%1;c.globalAlpha=rain*(1-f)*.7;c.strokeStyle='#cbe2ff';c.beginPath();c.ellipse(S(n*22)*150,654+n*10,f*44,4*f,0,0,tau);c.stroke()}
  verse()
- if(rain>0)for(let i=0;i<9;i++){
- let f=(t*.72+i*.63)%1;c.strokeStyle='#c0dfff';c.globalAlpha=rain*(1-f)*.56;c.beginPath();c.ellipse(160*S(i*22),580+i*14,44*f,7*f,0,0,tau);c.stroke()}
- label('愿 与 愁',308,37,intro);label('林 俊 杰',356,14,intro*.8,'#d4e2ff')
- label('D U S T   &   A S H E S',602,12,1-end,'#aabdd7')
- label('愿 与 愁',420,30,end)
- label('林 俊 杰   ·   词  小 寒',460,13,end*.8,'#d2defa')
- label('爱过就不朽',543,17,end)
+ label('愿 与 愁',302,39,intro);label('林 俊 杰',355,15,intro*.9)
+ label('D U S T   &   A S H E S',533,11,intro*.8)
+ label('爱过就不朽',422,24,close)
+ label('愿 与 愁    ·    林 俊 杰',483,13,close*.8)
  c.globalAlpha=1
 }
-
 function draw(ms){
 pending=false
 
@@ -177,4 +197,5 @@ if(begun&&!song.paused&&!song.ended)schedule()}
 draw(performance.now())
 })()
 </script></html>
+
 
